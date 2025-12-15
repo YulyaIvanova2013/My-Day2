@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fill in the Blanks Quiz</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .quiz-container {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-title {
+      font-size: 2rem;
+      color: #667eea;
+      margin: 0 0 0.5rem 0;
+      font-weight: bold;
+    }
+
+    .quiz-instructions {
+      font-size: 1rem;
+      color: #666;
+      margin: 0;
+    }
+
+    .passage-container {
+      background: #f8f9ff;
+      border-radius: 15px;
+      padding: 2rem;
+      line-height: 2;
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+
+    .passage-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #764ba2;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-weight: bold;
+      color: #667eea;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dropdown {
+      display: inline-block;
+      margin: 0 0.25rem;
+      padding: 0.3rem 0.5rem;
+      font-size: 1rem;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      background: white;
+      color: #333;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown:hover {
+      border-color: #764ba2;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+
+    .dropdown:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+    }
+
+    .check-button {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+
+    .check-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .check-button:active {
+      transform: translateY(0);
+    }
+
+    .feedback {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.good {
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+
+    .feedback.perfect {
+      background: #fff3cd;
+      color: #856404;
+      border: 2px solid #ffeaa7;
+    }
+
+    .illustration {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-container {
+        padding: 1.5rem;
+      }
+
+      .quiz-title {
+        font-size: 1.5rem;
+      }
+
+      .passage-container {
+        padding: 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="quiz-container">
+   <div class="quiz-header">
+    <div class="illustration">
+     📚✏️
+    </div>
+    <h1 class="quiz-title" id="quizTitle">My Day - Fill in the Blanks</h1>
+    <p class="quiz-instructions" id="quizInstructions">Read the passage and choose the correct word for each blank from the dropdown menus.</p>
+   </div>
+   <div class="passage-container">
+    <div class="passage-title">
+     My Day
+    </div>
+    <p>Hello! My name is Anna. This is my day.</p>
+    <div class="section-title">
+     In the morning:
+    </div>
+    <p>I wake up.<br>
+      I <select class="dropdown" data-answer="wash"> <option value="">---</option> <option value="wash">wash</option> <option value="clean">clean</option> <option value="dry">dry</option> </select> my face.<br>
+      I get <select class="dropdown" data-answer="dressed"> <option value="">---</option> <option value="ready">ready</option> <option value="dressed">dressed</option> <option value="changed">changed</option> </select>.<br>
+      I eat <select class="dropdown" data-answer="breakfast"> <option value="">---</option> <option value="breakfast">breakfast</option> <option value="food">food</option> <option value="cereal">cereal</option> </select>.<br>
+      I go to <select class="dropdown" data-answer="school"> <option value="">---</option> <option value="work">work</option> <option value="school">school</option> <option value="class">class</option> </select>.</p>
+    <div class="section-title">
+     In the afternoon:
+    </div>
+    <p>I have <select class="dropdown" data-answer="lessons"> <option value="">---</option> <option value="lessons">lessons</option> <option value="classes">classes</option> <option value="studies">studies</option> </select>.<br>
+      I eat <select class="dropdown" data-answer="lunch"> <option value="">---</option> <option value="lunch">lunch</option> <option value="food">food</option> <option value="snacks">snacks</option> </select>.<br>
+      I <select class="dropdown" data-answer="play"> <option value="">---</option> <option value="talk">talk</option> <option value="run">run</option> <option value="play">play</option> </select> with my friends.</p>
+    <div class="section-title">
+     In the evening:
+    </div>
+    <p>I go <select class="dropdown" data-answer="home"> <option value="">---</option> <option value="home">home</option> <option value="back">back</option> <option value="away">away</option> </select>.<br>
+      I do my <select class="dropdown" data-answer="homework"> <option value="">---</option> <option value="work">work</option> <option value="homework">homework</option> <option value="studies">studies</option> </select>.<br>
+      I eat dinner.<br>
+      I watch <select class="dropdown" data-answer="TV"> <option value="">---</option> <option value="TV">TV</option> <option value="videos">videos</option> <option value="shows">shows</option> </select>.<br>
+      I read a book.<br>
+      I go to bed.</p>
+    <p>Good night!</p>
+   </div><button class="check-button" id="checkButton">Check Answers</button>
+   <div class="feedback" id="feedback"></div>
+  </div>
+  <script>
+    const defaultConfig = {
+      quiz_title: "My Day - Fill in the Blanks",
+      instruction_text: "Read the passage and choose the correct word for each blank from the dropdown menus.",
+      check_button_text: "Check Answers",
+      primary_color: "#667eea",
+      secondary_color: "#764ba2",
+      background_color: "#f8f9ff",
+      text_color: "#333333",
+      button_text_color: "#ffffff"
+    };
+
+    let config = {};
+
+    async function onConfigChange(newConfig) {
+      config = newConfig;
+      
+      document.getElementById('quizTitle').textContent = config.quiz_title || defaultConfig.quiz_title;
+      document.getElementById('quizInstructions').textContent = config.instruction_text || defaultConfig.instruction_text;
+      document.getElementById('checkButton').textContent = config.check_button_text || defaultConfig.check_button_text;
+      
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const buttonTextColor = config.button_text_color || defaultConfig.button_text_color;
+      
+      document.body.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      document.querySelector('.quiz-title').style.color = primaryColor;
+      document.querySelector('.passage-title').style.color = secondaryColor;
+      document.querySelector('.passage-container').style.background = backgroundColor;
+      document.querySelector('.passage-container').style.color = textColor;
+      
+      const sectionTitles = document.querySelectorAll('.section-title');
+      sectionTitles.forEach(title => {
+        title.style.color = primaryColor;
+      });
+      
+      const dropdowns = document.querySelectorAll('.dropdown');
+      dropdowns.forEach(dropdown => {
+        dropdown.style.borderColor = primaryColor;
+        dropdown.style.color = textColor;
+      });
+      
+      const checkButton = document.querySelector('.check-button');
+      checkButton.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      checkButton.style.color = buttonTextColor;
+    }
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    function initializeDropdowns() {
+      const dropdowns = document.querySelectorAll('.dropdown');
+      dropdowns.forEach(dropdown => {
+        const options = Array.from(dropdown.options).slice(1);
+        const shuffled = shuffleArray(options);
+        
+        dropdown.innerHTML = '<option value="">---</option>';
+        shuffled.forEach(option => {
+          dropdown.appendChild(option);
+        });
+      });
+    }
+
+    function checkAnswers() {
+      const dropdowns = document.querySelectorAll('.dropdown');
+      let correct = 0;
+      const total = dropdowns.length;
+
+      dropdowns.forEach(dropdown => {
+        const selectedValue = dropdown.value;
+        const correctAnswer = dropdown.getAttribute('data-answer');
+        
+        if (selectedValue === correctAnswer) {
+          correct++;
+        }
+      });
+
+      const feedback = document.getElementById('feedback');
+      feedback.textContent = `${correct}/${total} correct`;
+      feedback.classList.add('show');
+      
+      if (correct === total) {
+        feedback.classList.remove('good');
+        feedback.classList.add('perfect');
+        feedback.textContent = `🎉 Perfect! ${correct}/${total} correct!`;
+      } else {
+        feedback.classList.remove('perfect');
+        feedback.classList.add('good');
+      }
+    }
+
+    document.getElementById('checkButton').addEventListener('click', checkAnswers);
+
+    initializeDropdowns();
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.button_text_color || defaultConfig.button_text_color,
+              set: (value) => {
+                config.button_text_color = value;
+                window.elementSdk.setConfig({ button_text_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["instruction_text", config.instruction_text || defaultConfig.instruction_text],
+          ["check_button_text", config.check_button_text || defaultConfig.check_button_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c8a59db6a04294',t:'MTc2MjgxMDE4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
